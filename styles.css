@@ -265,3 +265,22 @@
   .hero-actions .text-link {font-size:11px}
 }
 @media (max-width:390px) { .hero {min-height:580px;} .hero h1{font-size:43px} }
+
+/* Banner de portada exacto para teléfono: imagen de referencia completa, sin recortes.
+   En escritorio se mantiene el hero original con titular y paisaje. */
+.hero-mobile-banner{display:none;}
+@media (max-width:860px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0!important;overflow:visible;background:#fff;}
+  .hero::before,.hero::after{display:none!important;}
+  .hero-mobile-banner{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;order:0;}
+  .hero-content{order:1;padding-top:12px!important;padding-bottom:24px!important;}
+  /* El nombre y el símbolo ya están dentro de la imagen; no duplicarlos. */
+  .hero-content>.eyebrow,.hero-content>h1,.hero-content>.hero-sub{display:none!important;}
+  .hero-actions{justify-content:center;gap:12px 24px;}
+}
+@media (max-width:560px){
+  .hero-content{padding-top:10px!important;padding-bottom:20px!important;}
+  .hero-actions{flex-direction:row;align-items:center;justify-content:center;gap:9px 16px;}
+  .hero-actions .btn{font-size:10px;padding:13px 15px;}
+  .hero-actions .text-link{font-size:10px;}
+}
